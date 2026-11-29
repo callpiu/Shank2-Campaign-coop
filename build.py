@@ -12,7 +12,7 @@ import zlib
 
 
 ROOT = Path(__file__).resolve().parent
-PATCH = ROOT / "source/release-v0.10.7-mod/patch"
+PATCH = ROOT / "source/release-v0.10.8-mod/patch"
 WRAPPERS = ROOT / "source/package-inputs/MOD"
 META = ("Coop-Key-Settings.ps1", "Game-Paths.ps1", "Install-Patch.ps1",
         "PatchManager.ps1", "exe-recipe.json", "manifest.json", "VALIDATION.json")
@@ -93,9 +93,12 @@ def collect(game):
         verify_game(game, manifest, recipe)
     for name, data in files.items():
         suffix = PurePosixPath(name).suffix.lower()
-        require(name.isascii() and suffix in {".cmd", ".ps1", ".md", ".json", ".chui"},
+        require(name.isascii() and suffix in {".cmd", ".ps1", ".md", ".json", ".chui", ".lua"},
                 f"Unexpected English release member: {name}")
-        if suffix != ".chui":
+        if suffix == ".lua":
+            require(name == "patch/payload/data/stategraphs/squashing_crate.lua",
+                    f"Unexpected game graph: {name}")
+        if suffix not in (".chui", ".lua"):
             require(not re.search(r"[\u3400-\u9fff\uf900-\ufaff]", data.decode("utf-8-sig")),
                     f"Chinese text in English release member: {name}")
     files["patch/SHA256SUMS.txt"] = "".join(

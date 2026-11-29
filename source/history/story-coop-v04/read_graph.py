@@ -2,14 +2,17 @@
 from pathlib import Path
 import struct,sys,json
 from lupa.lua51 import LuaRuntime,lua_type
-def convert(b):
- pos=12;out=bytearray(b[:12]);out[8]=8
+def convert(b, size_t=8):
+ assert b[:8]==b'\x1bLuaQ\0\x01\x04' and b[9:12]==b'\x04\x08\0'
+ assert b[8] in (4,8) and size_t in (4,8)
+ pos=12;out=bytearray(b[:12]);out[8]=size_t
  def take(n):
   nonlocal pos
   v=b[pos:pos+n];assert len(v)==n;pos+=n;out.extend(v);return v
  def u():return struct.unpack('<I',take(4))[0]
  def string():
-  n=u();del out[-4:];out.extend(struct.pack('<Q',n));take(n)
+  width=b[8];n=int.from_bytes(take(width),'little')
+  del out[-width:];out.extend(n.to_bytes(size_t,'little'));take(n)
  def proto():
   string();take(12);take(u()*4)
   for _ in range(u()):
