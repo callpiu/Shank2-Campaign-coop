@@ -8,9 +8,9 @@ Download one package from the [unified latest release](https://github.com/callpi
 
 | Package | Contents |
 | --- | --- |
-| `Shank2-v0.10.8-MOD.zip` | Campaign co-op MOD for the original game, without Chinese localization |
+| `Shank2-v0.10.9-MOD.zip` | Campaign co-op MOD for the original game, without Chinese localization |
 | `Shank2-v0.10.6-CHS.zip` | Simplified Chinese localization and optimized cutscenes, without the co-op mod; fixes clipped Rebel Intel descriptions |
-| `Shank2-v0.10.8-MOD-CHS.zip` | Co-op mod and optimized Simplified Chinese localization; includes the checkpoint retry and Rebel Intel text fixes |
+| `Shank2-v0.10.9-MOD-CHS.zip` | Co-op mod and optimized Simplified Chinese localization; includes the checkpoint retry and Rebel Intel text fixes |
 
 ## Features
 
@@ -33,6 +33,8 @@ To switch package types, uninstall the installed package first. Keep the `.shank
 
 ## Controls
 
+Single Player uses the original keyboard bindings and controller detection. The co-op keyboard mapper, including separate dodge keys, applies in Local Co-op.
+
 Hold Ctrl, Shift or Alt with a main key to bind a chord. v0.10.8 also fixes the Dirty Docks crushing boat and water rescue in Local Co-op.
 
 Under **Input mode**, select **1P keyboard / mouse + 2P controller** to use mixed inputs. Select **Restore defaults** in that mode to map left click to light attack and right click to ranged attack / interact. In **HUD layout**, choose **Side by side** (default) or **Stacked**.
@@ -51,7 +53,7 @@ From the repository root, run this with Python 3.12 and a supported, unmodified 
 py -3.12 build.py --game-dir 'C:\SteamLibrary\steamapps\common\Shank 2'
 ```
 
-The build verifies the Steam files, reconstructs the patched executable in memory and checks its SHA-256. It writes the release directory and `Shank2-v0.10.8-MOD.zip` to `dist/`, without changing the game directory. Use `--out` to choose a new output directory for subsequent builds. No previous release ZIP or extra Python packages are required.
+The build verifies the Steam files, reconstructs the patched executable in memory and checks its SHA-256. It writes the release directory and `Shank2-v0.10.9-MOD.zip` to `dist/`, without changing the game directory. Use `--out` to choose a new output directory for subsequent builds. No previous release ZIP or extra Python packages are required.
 
 To package the committed inputs without verifying a game copy, run `py -3.12 build.py --package-only`. With the same Python and zlib versions, repeat builds produce identical ZIP bytes. See [source/README.md](source/README.md) for the build inputs and scope.
 
@@ -73,9 +75,9 @@ The Chinese localization and cutscene subtitles are based on the 3DM patches sup
 
 | 文件 | 内容 |
 | --- | --- |
-| `Shank2-v0.10.8-MOD.zip` | 原版战役双人 MOD，不含汉化 |
+| `Shank2-v0.10.9-MOD.zip` | 原版战役双人 MOD，不含汉化 |
 | `Shank2-v0.10.6-CHS.zip` | 优化后的简体中文汉化及过场，不含双人 MOD，已修复叛军情报正文截断 |
-| `Shank2-v0.10.8-MOD-CHS.zip` | 双人 MOD 与优化汉化整合包，已修复汉化下的检查点重试及叛军情报正文截断 |
+| `Shank2-v0.10.9-MOD-CHS.zip` | 双人 MOD 与优化汉化整合包，已修复汉化下的检查点重试及叛军情报正文截断 |
 
 ## 功能
 
@@ -102,6 +104,8 @@ The Chinese localization and cutscene subtitles are based on the 3DM patches sup
 
 绑定组合键时，按住 Ctrl、Shift 或 Alt 再按主键。v0.10.8 还修复了本地双人的压船卡住和落水救援。
 
+单人战役沿用游戏原有键位和手柄检测，双人键位和独立的左右闪避在本地双人模式生效。
+
 运行游戏目录中的 `Coop-Key-Settings.cmd` 可修改键位，重启游戏后生效。默认共用键盘：1P 使用 WASD 移动，2P 使用方向键；跳跃分别为空格和小键盘 0，轻攻击为 J 和小键盘 1，重武器为 K 和小键盘 2，远程攻击为 L 和小键盘 3，抓取为 O 和小键盘 6，左右闪避为 Z／C 和小键盘 8／9。2P 请开启 NumLock。回车暂停或恢复。
 
 ## 源码
@@ -116,7 +120,7 @@ The Chinese localization and cutscene subtitles are based on the 3DM patches sup
 py -3.12 build.py --game-dir 'C:\SteamLibrary\steamapps\common\Shank 2'
 ```
 
-构建脚本会校验 Steam 文件，在内存中重建补丁程序并核对 SHA-256，再将发行目录和 `Shank2-v0.10.8-MOD.zip` 写入 `dist/`，不会修改游戏目录。重复构建时可用 `--out` 指定新的输出目录。无需旧版 ZIP 或额外的 Python 包。
+构建脚本会校验 Steam 文件，在内存中重建补丁程序并核对 SHA-256，再将发行目录和 `Shank2-v0.10.9-MOD.zip` 写入 `dist/`，不会修改游戏目录。重复构建时可用 `--out` 指定新的输出目录。无需旧版 ZIP 或额外的 Python 包。
 
 只打包、不核对原版游戏时，可执行 `py -3.12 build.py --package-only`。使用相同的 Python 和 zlib 版本，重复构建的 ZIP 字节一致。构建输入和范围见[源码说明](source/README.md)。
 

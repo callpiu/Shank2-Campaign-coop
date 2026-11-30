@@ -1,0 +1,11 @@
+{
+  "version": "0.10.9",
+  "base_release": "0.10.8",
+  "online_campaign": false,
+  "changes": [
+    "modifier chords",
+    "Dirty Docks crushing boat",
+    "water rescue"
+  ],
+  "scope": "Single-player native input isolation"
+}

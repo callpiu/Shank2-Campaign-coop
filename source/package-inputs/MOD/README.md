@@ -1,4 +1,4 @@
-# Shank 2 Campaign Co-op MOD v0.10.8
+# Shank 2 Campaign Co-op MOD v0.10.9
 
 This package has two shortcuts:
 
@@ -79,3 +79,5 @@ Choose **Side by side** (the default) or **Stacked** under **HUD layout**. In Si
 In `Coop-Key-Settings.cmd`, hold Ctrl, Shift or Alt while pressing the main key to bind a chord. Save and restart the game.
 
 Fixed the Dirty Docks crushing boat stalling between players and restored teammate rescue after falling into water.
+
+Single Player uses the original keyboard and controller bindings. The co-op settings, including separate dodge keys, apply in Local Co-op.
