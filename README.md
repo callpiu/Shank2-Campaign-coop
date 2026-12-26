@@ -1,131 +1,155 @@
 # Shank 2 Campaign Co-op
 
-Play the campaign locally with two players on the same screen. The mod adds a **Local Co-op** entry under Campaign Mode while retaining the single-player and Survival menus. It supports two XInput controllers, a shared keyboard, or keyboard and mouse for 1P with a controller for 2P.
+[简体中文](#中文说明) · [Download v0.10.10](https://github.com/callpiu/Shank2-Campaign-coop/releases/tag/v0.10.10) · [Local co-op video](https://www.youtube.com/watch?v=dzQFujrUBms)
+
+Play the campaign together on one screen or on two Windows PCs. Both **Local Co-op** and **LAN Co-op** are in **Campaign Mode**. Single Player and Survival Mode keep their own menus.
 
 ## Downloads
 
-Download one package from the [unified latest release](https://github.com/callpiu/Shank2-Campaign-coop/releases/latest). The three packages retain their own version numbers.
+Choose **one** ZIP per PC. The two MOD editions can play together. For a Chinese co-op installation, use MOD-CHS on its own.
 
-| Package | Contents |
-| --- | --- |
-| `Shank2-v0.10.9-MOD.zip` | Campaign co-op MOD for the original game, without Chinese localization |
-| `Shank2-v0.10.6-CHS.zip` | Simplified Chinese localization and optimized cutscenes, without the co-op mod; fixes clipped Rebel Intel descriptions |
-| `Shank2-v0.10.9-MOD-CHS.zip` | Co-op mod and optimized Simplified Chinese localization; includes the checkpoint retry and Rebel Intel text fixes |
-
-## Features
-
-- Separate controls, health, equipment, consumables and scores for each player.
-- Choose characters and unlocked weapons for both players before campaign levels; change equipment from the pause menu.
-- All 17 characters available, with applicable Survival health and damage traits shown on the selection screen.
-- Revive either player; retry when both are down. Scores are retained on retry, and terrain deaths bring the downed player near their teammate.
-- In v0.10.4, choose **Restart Checkpoint** from the pause menu, or confirm a different character to restart the checkpoint and apply the change immediately. Throwables refill on retry and when starting a new level.
-- Shared camera with smooth zoom; F6 recalls player 2 and F7 toggles the shared camera.
-- The Chinese packages include localized cutscenes with enhanced dialogue and reduced background music.
+| Download | What you get | Installer |
+| --- | --- | --- |
+| [Shank2-v0.10.10-MOD.zip](https://github.com/callpiu/Shank2-Campaign-coop/releases/download/v0.10.10/Shank2-v0.10.10-MOD.zip) | Local and LAN campaign co-op for the original game | `Install.cmd` |
+| [Shank2-v0.10.10-MOD-CHS.zip](https://github.com/callpiu/Shank2-Campaign-coop/releases/download/v0.10.10/Shank2-v0.10.10-MOD-CHS.zip) | Both co-op modes with optimized Simplified Chinese localization | `安装.cmd` |
+| [Shank2-v0.10.10-CHS.zip](https://github.com/callpiu/Shank2-Campaign-coop/releases/download/v0.10.10/Shank2-v0.10.10-CHS.zip) | Simplified Chinese text, UI and subtitled cutscenes only | `安装.cmd` |
 
 ## Installation
 
-1. Install the Steam version of Shank 2 and exit the game.
-2. Extract one complete package, keeping its `patch` folder next to the installer.
-3. Run `Install.cmd` (or `安装.cmd` in the Chinese packages), choose the game folder containing `bin` and `data-pc`, and select Install. The manager also offers verification and removal.
-4. Start the game normally through Steam. With either co-op package, choose **Campaign Mode → Local Co-op**.
+1. Install the Steam version of Shank 2 on Windows. Close the game. In Steam, right-click the game and choose **Manage → Browse local files**. Keep the folder containing `bin`, `data` and `data-pc` open.
+2. Extract the **entire ZIP** to a separate folder outside the game. Keep `patch` next to the installer. Run the installer listed above.
+3. Paste or browse to the Steam game folder from step 1. Select **Install**, then **Verify**. The installer updates that game folder in place and backs up the originals under `.shank2-patch`.
+4. Press **Play** in Steam. No extra launch command or separate Python installation is needed. The MOD uses your Steam game's saves, display settings and controls.
 
-To switch package types, uninstall the installed package first. Keep the `.shank2-patch` backup in the game folder. The installer checks the original executable and reconstructs the modified version from your own game; it does not include the full game executable or Steam DLLs. Windows PowerShell 5.1 is required.
+**Upgrade or uninstall.** Close the game. To update the same edition, run its new installer and choose Install. To change editions, remove the old one first with its manager or `Uninstall.cmd` / `卸载.cmd`. Keep the backup folder. Users of the earlier standalone test copy should clear only the old `pythonw.exe … R38.pyw` launch command. Saves from that copy stay separate.
 
-## Controls
+## LAN co-op
 
-Single Player uses the original keyboard bindings and controller detection. The co-op keyboard mapper, including separate dodge keys, applies in Local Co-op.
+Each player needs a Steam copy on a separate PC, a different Steam account and one of the two MOD packages. Update **both PCs** to v0.10.10. If you are on the same LAN, go straight to step 2.
 
-Hold Ctrl, Shift or Alt with a main key to bind a chord. v0.10.8 also fixes the Dirty Docks crushing boat and water rescue in Local Co-op.
+1. **Playing from different locations?** We recommend [Radmin VPN](https://www.radmin-vpn.com/). Install it on both PCs. The host selects **Create network**, sets a network name and password, and shares those details privately. The guest selects **Join network** and enters them. Confirm that both PCs appear online. [Official setup guide](https://www.radmin-vpn.com/help/)
+2. **Host** — In Shank 2, open **Campaign Mode → LAN Co-op → Create Room**. Choose **Normal** or **Hard**. The host controls 1P. To change difficulty, create a new room.
+3. **Guest** — Open **Campaign Mode → LAN Co-op → Join Room**. Select the host's room. If no room appears after about three seconds, paste the **host's IPv4 address** into the address box and choose **Join Room**. When using Radmin VPN, copy the address displayed beside the host's computer in Radmin VPN. The guest controls 2P.
+4. The host selects a chapter. Both players choose a character and equipment and ready up. The host presses **Begin**. At the results screen, both players confirm to continue.
 
-Under **Input mode**, select **1P keyboard / mouse + 2P controller** to use mixed inputs. Select **Restore defaults** in that mode to map left click to light attack and right click to ranged attack / interact. In **HUD layout**, choose **Side by side** (default) or **Stacked**.
+**If you cannot find a room**, check the network name, version and host address. Connect the VPN before opening the room browser. Discovery uses UDP 42142 and the session uses TCP 42142. Use a trusted network. If prompted by Windows Firewall, allow the game and its bundled networking component on the network you trust. The LAN menu supports local IPv4 and detected Radmin VPN adapters. There is no need to invite through Steam.
 
-Run `Coop-Key-Settings.cmd` in the game folder to change bindings; restart the game to apply changes. The default shared-keyboard layout uses WASD / arrow keys to move, Space / Numpad 0 to jump, J / Numpad 1 for light attack, K / Numpad 2 for heavy weapon, L / Numpad 3 for ranged attack, O / Numpad 6 for grapple, and Z / C or Numpad 8 / 9 to dodge left / right. Enable NumLock for player 2. Enter pauses or resumes.
+## Playing together
 
-## Source code
+- **Local Co-op** supports a shared keyboard, two XInput controllers, or keyboard and mouse for 1P with a controller for 2P. F6 recalls 2P to 1P. F7 toggles the shared camera zoom.
+- **LAN Co-op** gives each player their own camera and supports switching between keyboard/mouse and controller. F6 regroups the players. When a scripted scene locks the camera, a player left behind can be brought forward.
+- Choose from 17 characters. Check their health and damage modifiers on the selection screen. Use **Change Loadout** in the pause menu to change equipment. A character change restarts the checkpoint.
+- Approach a downed teammate and interact to revive them. A terrain death can bring them back within reach. In LAN play the host confirms the retry if both players fall. Either player can use **Restart Checkpoint** from the pause menu.
 
-The [source directory](source/) contains the shipped installer, patch recipe and UI resources for the original-game MOD, plus the gameplay, interface, tools and packaging scripts used throughout development. See [source/README.md](source/README.md) for the layout and build limitations.
+### Local keyboard defaults
+
+Close the game and run `Coop-Key-Settings.cmd` in the game folder to set the input mode, HUD layout and bindings. Hold Ctrl, Shift or Alt with a main key to bind a chord. Save, then launch through Steam. Single Player keeps its native controls and directional dodge.
+
+| Action | 1P | 2P · NumLock on |
+| --- | --- | --- |
+| Move | W A S D | Arrow keys |
+| Jump | Space | Numpad 0 |
+| Light / heavy | J / K | Numpad 1 / 2 |
+| Ranged / interact | L | Numpad 3 |
+| Grapple | O | Numpad 6 |
+| Dodge left / right | Z / C | Numpad 8 / 9 |
+
+## Changes in v0.10.10
+
+- Added LAN play alongside local co-op with eight selectable campaign chapters, two difficulties, synchronized host cutscene skips and checkpoint retries.
+- Fixed character and Ready updates getting stuck. Retrying preserves scores and collected Rebel Intel and refills each player's throwables to three.
+- Delayed LAN inputs are processed in order. A connected match can wait up to 12 seconds for input. This helps with short interruptions during in-game scenes.
+- Updated both Chinese packages to restore the Rebel Intel pickup banner and medal panels on campaign and Survival results screens. The standalone translation now uses the same version as the MOD.
+
+**Testing status.** Room selection, cross-language play and delayed packets were checked locally. Radmin VPN adapter tests used simulated interfaces. The latest bridge-scene timeout change and remote Radmin VPN play still need two-PC confirmation. If a problem occurs, save `%LOCALAPPDATA%\Shank2-Campaign-Coop\logs\last-start.txt` before restarting. Redact personal information before sharing.
 
 ## Build the MOD for the original game
 
-From the repository root, run this with Python 3.12 and a supported, unmodified Steam installation or copy:
+With Python 3.12, run the following in the repository root against a supported, unmodified Steam copy.
 
 ```powershell
-py -3.12 build.py --game-dir 'C:\SteamLibrary\steamapps\common\Shank 2'
+py -3.12 build.py --game-dir "C:\SteamLibrary\steamapps\common\Shank 2"
 ```
 
-The build verifies the Steam files, reconstructs the patched executable in memory and checks its SHA-256. It writes the release directory and `Shank2-v0.10.9-MOD.zip` to `dist/`, without changing the game directory. Use `--out` to choose a new output directory for subsequent builds. No previous release ZIP or extra Python packages are required.
+The build verifies the game files, reconstructs the patched executable in memory, checks its SHA-256 and writes `dist/Shank2-v0.10.10-MOD.zip`. It leaves the game folder unchanged. Use `--out` with a fresh directory for another build. To package the tracked inputs without checking an installation, run `py -3.12 build.py --package-only`. See [source and build notes](source/README.md) for the scope and reference checksum.
 
-To package the committed inputs without verifying a game copy, run `py -3.12 build.py --package-only`. With the same Python and zlib versions, repeat builds produce identical ZIP bytes. See [source/README.md](source/README.md) for the build inputs and scope.
-
-## Notes
-
-The original Steam executable supported by the installer has SHA-256 `3cd7aeb0d9f135dc82c4bba491463ecb85fec9aa33b9189ab2cee5160dd045d3`. Many features have been tested in play, but complete campaign and character coverage is not yet verified. Steam integration is retained; achievements are not bypassed.
-
-The Chinese localization and cutscene subtitles are based on the 3DM patches supplied for this project. Cutscene audio was processed using TIGER-DnR source separation; results vary by scene.
+The Chinese translation and subtitles are based on the 3DM patches. Cutscene audio was remixed with TIGER-DnR to emphasize dialogue. Results vary by scene.
 
 ---
 
-# Shank 2 战役双人合作 MOD
+# 中文说明
 
-在同一屏幕上双人游玩战役。MOD 在战役菜单中增加「本地双人」入口，保留单人战役和生存模式，支持两个 XInput 手柄、共用键盘，或 1P 键鼠＋2P 手柄。
+[下载 v0.10.10](https://github.com/callpiu/Shank2-Campaign-coop/releases/tag/v0.10.10) · [本地双人演示](https://www.youtube.com/watch?v=dzQFujrUBms)
 
-## 下载
+《闪克 2》战役双人 MOD 支持一台电脑同屏合作，也支持两台电脑各自操作。在「战役模式」里选择「本地双人」或「LAN 双人」。单人战役和生存模式保留原有入口。
 
-从[统一下载页](https://github.com/callpiu/Shank2-Campaign-coop/releases/latest)选择一个包下载。三个包各自保留原来的版本号。
+## 选择下载包
 
-| 文件 | 内容 |
-| --- | --- |
-| `Shank2-v0.10.9-MOD.zip` | 原版战役双人 MOD，不含汉化 |
-| `Shank2-v0.10.6-CHS.zip` | 优化后的简体中文汉化及过场，不含双人 MOD，已修复叛军情报正文截断 |
-| `Shank2-v0.10.9-MOD-CHS.zip` | 双人 MOD 与优化汉化整合包，已修复汉化下的检查点重试及叛军情报正文截断 |
+每台电脑**三选一**。原版 MOD 与汉化整合版可以互联。想用中文玩双人战役，直接选整合包即可。
 
-## 功能
+| 下载文件 | 内容 | 安装程序 |
+| --- | --- | --- |
+| [Shank2-v0.10.10-MOD.zip](https://github.com/callpiu/Shank2-Campaign-coop/releases/download/v0.10.10/Shank2-v0.10.10-MOD.zip) | 原版战役双人 MOD，含本地和局域网双人 | `Install.cmd` |
+| [Shank2-v0.10.10-MOD-CHS.zip](https://github.com/callpiu/Shank2-Campaign-coop/releases/download/v0.10.10/Shank2-v0.10.10-MOD-CHS.zip) | 战役双人 MOD 与优化简体中文汉化整合包 | `安装.cmd` |
+| [Shank2-v0.10.10-CHS.zip](https://github.com/callpiu/Shank2-Campaign-coop/releases/download/v0.10.10/Shank2-v0.10.10-CHS.zip) | 纯汉化包，含中文文本、界面和字幕过场，无双人功能 | `安装.cmd` |
 
-- 两人拥有独立操作、血量、装备、消耗品和分数。
-- 每关开始前分别选择角色及已解锁武器，关卡中可从暂停菜单更换装备。
-- 开放 17 名角色，并在选人界面显示适用的生存模式生命和伤害属性。
-- 双方均可救援队友，双方倒地后进入重试；重试保留分数，地形击倒会将角色送回队友附近。
-- v0.10.4 可从暂停菜单选择 **Restart Checkpoint（从检查点重试）**。确认换成不同角色也会自动重试当前检查点，让新角色立即生效。重试和进入新关卡时会补满投掷物。
-- 双人镜头平滑缩放；F6 召回 2P，F7 切换双人镜头。
-- 汉化包包含中文字幕过场，对白经过增强，背景音乐经过压低。
+## 安装与升级
 
-## 安装
+1. 在 Windows 上安装 Steam 版《闪克 2》并退出游戏。在 Steam 库右键游戏，选择「管理 → 浏览本地文件」，找到包含 `bin`、`data` 和 `data-pc` 的游戏根目录。
+2. 将一个 ZIP **完整解压到游戏目录以外的新文件夹**。保留安装程序旁边的 `patch` 文件夹，双击表中对应的安装程序。
+3. 在管理器里粘贴或浏览选择第 1 步的游戏根目录，点「安装」，完成后点「校验」。安装器会直接更新 Steam 原游戏目录，并将原件备份到 `.shank2-patch`。
+4. 在 Steam 库点「开始游戏」。无需额外安装 Python 或填写启动参数。游戏沿用原存档、分辨率、全屏和键位设置。
 
-1. 安装 Steam 版 Shank 2，退出游戏。
-2. 完整解压一个发行包，保持 `patch` 文件夹与安装脚本在一起。
-3. 运行 `安装.cmd`，选择包含 `bin` 和 `data-pc` 的游戏目录，在管理器中选择安装；管理器也提供校验和卸载。
-4. 从 Steam 正常启动游戏；安装双人 MOD 或整合包后，选择「战役模式 → 本地双人」。
+**同类型升级**时退出游戏，用新安装包直接安装即可。纯汉化 v0.10.6 用户也可以直接升级。**切换包类型**时先用旧版管理器卸载，或运行旧包里的 `Uninstall.cmd` 或 `卸载.cmd`。请保留游戏目录内的备份。以前用过独立测试副本的玩家，请在 Steam 启动选项中只移除旧的 `pythonw.exe … R38.pyw` 命令。独立副本的存档不会自动导入。
 
-切换不同类型的包前，请先卸载当前包。保留游戏目录下的 `.shank2-patch` 备份。安装器会校验并基于用户自己的游戏文件重建程序，不包含完整游戏 EXE 或 Steam DLL；需要 Windows PowerShell 5.1。
+## 局域网双人
 
-## 按键
+两台电脑分别登录不同的 Steam 账号，各自安装游戏和任一双人 MOD 包。建议双方都更新到 **v0.10.10**。同一个路由器下的玩家可以直接从第 2 步开始。
 
-在设置工具中可选「1P 键鼠 + 2P 手柄」。该模式下「恢复默认」会将鼠标左键设为轻攻击、右键设为远程攻击／互动。「血条布局」支持默认左右并排和上下排列。
+1. **异地联机推荐使用 [Radmin VPN](https://www.radmin-vpn.com/)**。两边安装并打开软件。房主点「创建网络」，设置网络名和密码，私下发给好友。好友点「加入网络」，输入相同的网络名和密码。确认双方在同一网络里显示在线。[官方设置指南](https://www.radmin-vpn.com/help/)
+2. **房主**进入「战役模式 → LAN 双人 → 建立房间」，选择「普通」或「困难」。建房者为 1P。要改难度时请重新建房。
+3. **客机**进入「战役模式 → LAN 双人 → 加入房间」，点击搜到的房主地址。如果约 3 秒后还没搜到，就在弹出的地址框中粘贴**房主的 IPv4 地址**，再点「加入房间」。使用 Radmin VPN 时，复制软件里房主电脑旁显示的地址。加入者为 2P。
+4. 房主选关，双方各自选人、配装并就绪，最后由房主点「开始」。结算页双方确认后进入下一关。
 
-绑定组合键时，按住 Ctrl、Shift 或 Alt 再按主键。v0.10.8 还修复了本地双人的压船卡住和落水救援。
+**搜不到房间时**，先确认两边网络名称、游戏版本和房主地址。先连好虚拟局域网，再进入游戏建房或搜房。搜房使用 UDP 42142，联机使用 TCP 42142。若 Windows 防火墙弹出提示，请只在可信网络上允许游戏及其内置联机组件。支持内网 IPv4 和系统识别到的 Radmin VPN 虚拟网卡，无需发送 Steam 邀请。
 
-单人战役沿用游戏原有键位和手柄检测，双人键位和独立的左右闪避在本地双人模式生效。
+## 双人玩法
 
-运行游戏目录中的 `Coop-Key-Settings.cmd` 可修改键位，重启游戏后生效。默认共用键盘：1P 使用 WASD 移动，2P 使用方向键；跳跃分别为空格和小键盘 0，轻攻击为 J 和小键盘 1，重武器为 K 和小键盘 2，远程攻击为 L 和小键盘 3，抓取为 O 和小键盘 6，左右闪避为 Z／C 和小键盘 8／9。2P 请开启 NumLock。回车暂停或恢复。
+- **本地双人**支持共用键盘、两个 XInput 手柄，或 1P 键鼠加 2P 手柄。F6 将 2P 召回 1P 身边，F7 切换双人镜头缩放。
+- **局域网双人**各自跟随自己的角色，可随时切换键鼠和手柄。F6 快速集合。剧情锁定镜头时，落后的队友可以自动跟上。
+- 可选 17 名角色，选人页显示生命值、伤害等属性变化。暂停时可以更换装备，确认更换角色后会从检查点重试。
+- 队友倒地后，靠近并按互动键救援。地形致死时，倒地角色会移到方便救援的位置。局域网双方都倒地时由房主确认重试。平时任一方都可在暂停菜单选择「从检查点重试」。
 
-## 源码
+### 本地共用键盘默认键位
 
-[源码目录](source/)包含原版 MOD 发行包的安装器、补丁配方和界面资源，以及开发过程中使用的玩法、界面、工具和打包脚本。目录结构和构建限制见 [源码说明](source/README.md)。
+退出游戏，在游戏根目录运行 `Coop-Key-Settings.cmd`，可设置输入模式、血条横排或竖排和键位。绑定组合键时按住 Ctrl、Shift 或 Alt 再按主键。保存后从 Steam 重新启动。单人战役沿用原游戏键位，闪避方向由移动方向决定。
+
+| 操作 | 1P | 2P（开启 NumLock） |
+| --- | --- | --- |
+| 移动 | W A S D | 方向键 |
+| 跳跃 | 空格 | 小键盘 0 |
+| 轻攻击 / 重武器 | J / K | 小键盘 1 / 2 |
+| 远程攻击 / 互动 | L | 小键盘 3 |
+| 抓取 | O | 小键盘 6 |
+| 左闪避 / 右闪避 | Z / C | 小键盘 8 / 9 |
+
+## v0.10.10 更新说明
+
+- 在本地双人基础上新增局域网战役，支持八关选关、两种难度、房主跳过过场时客机同步跳过，以及双方同步重试。
+- 修复双方有时只能看到自己换人和就绪的问题。重试保留分数和已收集情报，两人的投掷物各补至 3 枚。
+- 延迟到达的联机输入按顺序处理。连接仍在时最多等待 12 秒，减少即时演算剧情期间因短暂延迟掉线的情况。
+- 汉化整合包和纯汉化包均恢复叛军情报拾取提示及战役、生存结算奖章栏。纯汉化包版本号同步到 v0.10.10。
+
+**测试范围**包括本机双开选人、原版与汉化版互联、模拟延迟和 Radmin VPN 网卡模拟测试。新版第一关桥边燃气管剧情、Radmin VPN 异地双机仍待实测。反馈问题时请在重启前保留 `%LOCALAPPDATA%\Shank2-Campaign-Coop\logs\last-start.txt`，分享前遮住个人信息。
 
 ## 构建原版 MOD
 
-在仓库根目录执行以下命令。需要 Python 3.12 和受支持、未修改的 Steam 游戏目录或副本：
+安装 Python 3.12，在仓库根目录运行以下命令。路径指向未修改的 Steam 游戏目录。
 
 ```powershell
-py -3.12 build.py --game-dir 'C:\SteamLibrary\steamapps\common\Shank 2'
+py -3.12 build.py --game-dir "C:\SteamLibrary\steamapps\common\Shank 2"
 ```
 
-构建脚本会校验 Steam 文件，在内存中重建补丁程序并核对 SHA-256，再将发行目录和 `Shank2-v0.10.9-MOD.zip` 写入 `dist/`，不会修改游戏目录。重复构建时可用 `--out` 指定新的输出目录。无需旧版 ZIP 或额外的 Python 包。
+脚本会校验游戏文件，在内存中重建并核对程序，输出 `dist/Shank2-v0.10.10-MOD.zip`，不会改动游戏目录。再次构建可用 `--out` 指定新目录。只打包已提交的资源时可运行 `py -3.12 build.py --package-only`。详见[源码与构建说明](source/README.md)。
 
-只打包、不核对原版游戏时，可执行 `py -3.12 build.py --package-only`。使用相同的 Python 和 zlib 版本，重复构建的 ZIP 字节一致。构建输入和范围见[源码说明](source/README.md)。
-
-## 说明
-
-支持的 Steam 原版程序 SHA-256 为 `3cd7aeb0d9f135dc82c4bba491463ecb85fec9aa33b9189ab2cee5160dd045d3`。多项功能已经实机测试，全部关卡和角色的完整覆盖仍待验证。MOD 保留 Steam 接口，不绕过成就条件。
-
-中文文本和过场字幕基于本项目使用的 3DM 汉化补丁。过场音频使用 TIGER-DnR 分离并重混，实际效果因场景而异。
+汉化文本和过场字幕基于 3DM 汉化补丁。过场音频使用 TIGER-DnR 分离后重新混音以突出对白，效果因场景而异。

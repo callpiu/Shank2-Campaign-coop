@@ -1,35 +1,42 @@
-# Source and build notes
+# Source and build notes · v0.10.10
 
-This directory contains the development source and release patch data for Shank 2 Campaign Co-op v0.10.9.
+[中文说明](#源码与构建说明) · [Installation and LAN setup](../README.md)
 
-- `release-v0.10.9-mod/patch/`: the installer, controls scripts, executable patch recipe, install manifest, and patched UI resources for the original-game MOD.
-- `package-inputs/MOD/`: the public install and uninstall commands and the package readme. The builder combines these with the manifest-selected patch files and regenerates `patch/SHA256SUMS.txt`.
-- `history/story-coop-prototype/` and `history/story-coop-v02` through `story-coop-v37-simple-packages/`: development builders, native hook and interface work, packaging scripts, and tests, preserved by milestone. Later milestones build on earlier work; this is not one independent project per directory.
-- `story-coop-v27-traits/build_traits.py`, `story-coop-v28-trait-descriptions/build_descriptions.py`, `story-coop-v33-dodge/build_dodge.py`, and `story-coop-v34-release/build_release.py` cover recent gameplay, selection UI, dodge and release work. v35–v37 contain later English layout, control shortcut and package changes.
+## Reproducing the original-game package
 
-## What the build reproduces
+Run these commands in the repository root with Python 3.12. Use a clean, supported Steam game directory for the first command. The second command uses a new destination and only packages the committed inputs.
 
-[The root build command](../README.md#build-the-mod-for-the-original-game) reconstructs the MOD executable from the committed patch recipe and a supported Steam copy, then packages the verified runtime inputs. The recipe and UI files are the build inputs; regenerating them from the historical gameplay and UI generators is a separate task. Some of those scripts still depend on old paths, intermediate files and local tools. The Chinese localization and combined packages are outside the new build's scope.
+```powershell
+py -3.12 build.py --game-dir "C:\SteamLibrary\steamapps\common\Shank 2"
+py -3.12 build.py --package-only --out dist-repack
+py -3.12 -B -m unittest discover -s tests
+```
 
-Reference build: Python 3.12.10 with zlib 1.3.1 produced ZIP SHA-256 `2bc9cbd6169feb837ebb22303df6f5406cb1f6081d166bc5f563a3f402f802ea`. The release was built using this workflow: `Shank2-v0.10.9-MOD.zip`. The build contains no Steam EXE, DLLs, saves, or gameplay test assists.
+The first build checks the original game files and applies the patch recipe to a copy in memory. Both build modes check payload hashes, regenerate `patch/SHA256SUMS.txt` and write the original-game release ZIP. Neither changes the game folder. The offline tests exercise the virtual adapter policy, discovery, manual address entry and room selection with simulated network interfaces.
 
-To install the tested release, use the [release packages](https://github.com/callpiu/Shank2-Campaign-coop/releases/latest), which reconstruct the executable from a supported Steam installation.
+| Reference input or output | SHA-256 |
+| --- | --- |
+| Original Steam `bin/shank2.exe` | `3cd7aeb0d9f135dc82c4bba491463ecb85fec9aa33b9189ab2cee5160dd045d3` |
+| Reconstructed gameplay executable | `35a546c4186a8b440440e5ac5cba28fed0140cdfd4dcc5729361bd607ce9daeb` |
+| `Shank2-v0.10.10-MOD.zip` with Python 3.12.10 and zlib 1.3.1 | `400f7a494dcaa2b5399f19accf84454773d7b6b35f1d497f5dc14b9b7b766df4` |
+
+## Layout
+
+- [Release inputs](release-v0.10.10-mod/) contain the installer, uninstaller, archive guide, UI files, game data changes and executable patch recipe for the original-game MOD.
+- [Steam launcher source](release-v0.10.10-mod/source/SteamEntry385.cs) corresponds to the packaged entry program. [Steam.pyw](release-v0.10.10-mod/patch/payload/CampaignCoop/Steam.pyw) checks the installed files and starts the campaign service.
+- [LAN modules](release-v0.10.10-mod/patch/payload/CampaignCoop/patch/) handle room discovery, adapters, sessions, player state, cutscenes and checkpoint synchronization. The included Windows runtime runs them without a separate Python installation.
+- [Earlier development scripts](history/) and older release folders document previous milestones. Some of those scripts use local tools and intermediate data.
+
+The reproducible command uses the checked-in launcher, runtime, native patch recipe and UI assets as inputs. Recompiling each of these from scratch and building the Chinese packages are outside its scope. The installer creates the gameplay executable locally from the player's original Steam file. Original Steam executables, Steam DLLs, saves and gameplay test tools are excluded.
 
 ---
 
 # 源码与构建说明
 
-本目录包含 Shank 2 战役双人 MOD v0.10.9 的开发源码及发行版补丁数据。
+在仓库根目录使用 Python 3.12 运行上方命令。第一条需要未修改的 Steam 游戏目录，校验游戏文件后在内存中重建程序。第二条只使用仓库内的发行资源，写入新目录。两种方式都会校验资源、生成包内校验清单并输出原版 MOD 压缩包，均不会修改游戏目录。第三条使用模拟网卡测试房间发现、手动输入地址和连接逻辑。
 
-- `release-v0.10.9-mod/patch/`：原版 MOD 的安装器、键位设置脚本、程序补丁配方、安装清单及界面资源。
-- `package-inputs/MOD/`：安装、卸载入口及包内说明。构建脚本将其与清单指定的补丁文件一起打包，并重新生成 `patch/SHA256SUMS.txt`。
-- `history/story-coop-prototype/` 和 `history/story-coop-v02` 至 `story-coop-v37-simple-packages/`：按里程碑保存的玩法、原生补丁、界面、打包脚本与测试。后续版本基于早期工作，并非彼此独立的项目。
-- v27 属性、v28 选人说明、v33 闪避和 v34 发行包目录中分别保存了对应构建脚本；v35 至 v37 包含英文布局、键位入口及打包更新。
+- [当前版本](release-v0.10.10-mod/)包含安装工具、启动入口源码、联机代码、运行库、界面资源和程序补丁配方。
+- [联机模块](release-v0.10.10-mod/patch/payload/CampaignCoop/patch/)包含建房、搜房、网卡识别、选人、剧情和检查点同步等逻辑。
+- [历史脚本](history/)与旧版发行目录保留了之前的开发记录，部分脚本依赖本地工具和中间文件。
 
-## 构建可复现的范围
-
-[仓库根目录的构建命令](../README.md#构建原版-mod)使用已提交的补丁配方和受支持的 Steam 副本重建原版 MOD 程序，再打包校验过的运行资源。补丁配方和界面文件是本流程的输入；从历史玩法和界面生成器重新生成这些文件是另一项工作，部分旧脚本仍依赖原机器路径、中间产物和本地工具。汉化包和整合包不在这次构建范围内。
-
-参考环境为 Python 3.12.10 和 zlib 1.3.1，输出 ZIP 的 SHA-256 为 `2bc9cbd6169feb837ebb22303df6f5406cb1f6081d166bc5f563a3f402f802ea`。发行包使用此流程生成。包内不含 Steam 原版 EXE、DLL、存档或玩法测试辅助。
-
-需要安装已测试版本时，请使用 [发行包](https://github.com/callpiu/Shank2-Campaign-coop/releases/latest)，安装器会根据受支持的 Steam 版游戏重建程序。
+构建命令使用已提交的启动程序、运行库、程序补丁配方和界面资源，范围为复现原版 MOD 发行包。逐项从头编译上述输入及制作汉化包需要另外的流程。安装器使用玩家自己的 Steam 原件生成游戏程序。发行包不包含 Steam 原游戏程序、Steam DLL、个人存档或玩法测试辅助。参考环境与 SHA-256 见上表。

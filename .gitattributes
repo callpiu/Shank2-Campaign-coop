@@ -2,3 +2,4 @@
 /source/release-v0.10.3-mod/patch/** -text
 /source/package-inputs/MOD/** -text
 /source/release-v0.10.4-mod/patch/** -text
+/source/release-v0.10.10-mod/** -text
